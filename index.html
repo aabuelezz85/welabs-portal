@@ -112,7 +112,7 @@ ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin:6px 0}
   <nav>
     <button data-tab="upload" class="active">Upload files</button>
     <button data-tab="browse">Browse folder</button>
-    <button data-tab="history">My uploads</button>
+    <button data-tab="history">Activity</button>
     <button data-tab="settings" id="tabSettings">Settings</button>
   </nav>
   <main>
@@ -121,11 +121,11 @@ ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin:6px 0}
     <div id="tab-upload">
       <div class="card" id="quickCard">
         <h2>Upload documents</h2>
-        <p class="lead">Files go straight into the WELABS OneDrive <b>Incoming</b> folder. No Microsoft account or sign-in is needed, and uploaders cannot see or change other files.</p>
+        <p class="lead" id="quickLead"></p>
         <ol class="steps">
           <li>Fill in <b>Describe the document</b> below and click <b>Copy file name</b>. Rename your file with it before uploading (recommended, keeps the archive tidy).</li>
           <li>Click <b>Upload to WELABS OneDrive</b>. A OneDrive page opens in a new tab.</li>
-          <li>Choose your files, type your name, and click <b>Upload</b>.</li>
+          <li id="quickStep3"></li>
         </ol>
         <div class="row-actions">
           <a class="btn teal" id="requestBtn" target="_blank" rel="noopener">&#8679; Upload to WELABS OneDrive &#8599;</a>
@@ -253,6 +253,7 @@ ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin:6px 0}
         <input type="text" id="setShare">
         <label for="setRequest">OneDrive "Request files" upload link</label>
         <input type="text" id="setRequest" placeholder="Paste the OneDrive Request files link">
+        <div class="hint">Optional. When set, the upload button opens this link (upload without sign-in, into one Incoming folder). When empty, it opens the shared folder above.</div>
         <label for="setClient">Microsoft application (client) ID (optional, advanced: direct upload)</label>
         <input type="text" id="setClient" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
         <div class="hint">Redirect URI to register in Azure: <span class="mono" id="redirectUri"></span></div>
@@ -315,9 +316,9 @@ const USERS = [
     "sector": "MEQ Trading",
     "salt": "31348cbc1614f50119e8a170c498c522",
     "hash": "0aaf90eb39f304960a7048e4b2e48ca79cf6bfb612b1366dd03b855ed8f335e9",
-    "vaultSalt": "51e42f3db54ad1f2e358dce1f71101f7",
-    "iv": "c05d7f3bcc64dbabc40e7e0c",
-    "vault": "f6f30d15d344758e9b7490c7e8226bdc866dc1e3224aadf9f8fc3655d8efc4dd5c0f8a5bd4bb339266f3eeddf012d0a8007de0ed51338ea248ffbcbe6cc3c3007a9a7310508f78caa992cdf0efc043cbd7606cfc725f60a06abc3e2374c942ab43f569bc1c99984fe99a11814ae325a35a7017c4af9d245640f6b4af0b2fa41706d5a6644725"
+    "vaultSalt": "4872f323749f5a43388c409996ba4d7c",
+    "iv": "8c1f961b1482f33d513558ce",
+    "vault": "0498bb019bf872e542a24f0010c0d96f797fdb32a0b811b88b15c24c6ae25b2198f85d438f7409f40d150c79359365090a7b885ca7aef53cd90c1ce746cc9c3722074c9f40b6d03670756cfecb958125aec097d6ad0b915a5f990c684bcc8aeb5e227d400e70b2e8b22ab0be3f814c5f7fa09361ccd1fd1eacb4643336e81d755ca2e4f2d928"
   },
   {
     "username": "eslam",
@@ -326,9 +327,9 @@ const USERS = [
     "sector": "Lab Consumables",
     "salt": "0e23914acba2bf4fa29bc592cef378e1",
     "hash": "bb1bbbcf452193266091063ce5813a09d9bc977c3de152111163e8b4f5880077",
-    "vaultSalt": "0ce2365c4a3ad2e90ba1ec89db6eb269",
-    "iv": "16df7ded44544b926730f54b",
-    "vault": "81c02bc0f5dd3fabea824fd4014fdd5002a98d44bdd7dd0521695322ff3c9252b7f41afb56d93a7f28b5e635983132e2f2c0d561c6f948e53dfa77ec68ad939a9da85b5c0d8f9b8b5b86071ab85f71bbccd9320a31f8b2143202425e80ffc8549edd10ce126a753e434454b8c07a1b100c2f3fa4832d2f4ac49bffe9546bc857998f1d7b1d7f"
+    "vaultSalt": "ba8f2051c52472a792e79921fa6d3d17",
+    "iv": "78e7fab41f337ca4590243ef",
+    "vault": "40a9277d763215b1593fd3b356e8f00fb2eb4848481c3d22def8dc7e4f42753d3b79875362fa1dc5c95732218308dd526973de670c1deabac57066641599a206bea6259bf64612dec9b13b3c1a470605f271273cdd6c7bc0d38e2cfa4e6e44164079cfae517896ab7d2417c2c2b99b4485c2c69c03e2026b53a600dd909ca3b8a5f1b1e41dd4"
   },
   {
     "username": "mohamed",
@@ -337,9 +338,9 @@ const USERS = [
     "sector": "MEQ Maintenance",
     "salt": "f87e3b361e6db24e0802cb0b84b5c1d3",
     "hash": "1f6303650a468cd23696ed7f355709a4fd94499ecc3e8cb1d0ec7217813f88fc",
-    "vaultSalt": "28285b3d95eff316f982720bf272d5b0",
-    "iv": "1288f4ea0e817ef15cc91507",
-    "vault": "64100c499715dae3b1c563f9c50e118ff6aa91f8c03d9e85f6876fe1980f96bceab32aadbdae1649e028cebbda5fdf7f901000e9a1a7bcf9a07e86f50540401d997830eadfd6f4f7e3e8685f2254cd5fd7672886921dbdc6cf7da65efd0a7d471f2b86726cc2463e643bc41768acad96b6122a577c59b6bd8d0562c31d980ee6fb205a6eb48d"
+    "vaultSalt": "a396091c9568c63739c0a21c473fbfec",
+    "iv": "d6ef714a468ebd223f58e74d",
+    "vault": "23f5cf1d4e60d59e6d6ff6820484ac18c462bbb6265c9e398729bd07fdf96cd925092e70657a84ad74ebd5c626f44ee5606f4729a17b9339c2322bf6bc51e48d9388a74ef1cd132ec08e59ebe25850ae7b137321669136472e491b81f16f687ba9984b7211eb0d426a9e6bf934b0535766d546e75a14a134581b09d764193366f93a22af712f"
   },
   {
     "username": "mostafa",
@@ -348,9 +349,9 @@ const USERS = [
     "sector": "MEQ Maintenance",
     "salt": "2b9ea993e16471e237f52c152bf895e8",
     "hash": "81023a97c86a68e9739cfa5606cfa2f0b136ca3e29755d0317f8aad595d1aecf",
-    "vaultSalt": "455818acef6b6567c32b1e11d4edb66b",
-    "iv": "dccbfeb18480886f987deb2a",
-    "vault": "9ec6492d93f6ae35805e8d4d2ae41a071ddca5c445ab5ac65e6e3813a7f1fe5f680e150e26edbc14084f72ec9a5f666bf57a7b397a05b9bb4b27cea15361fc842d6d43f319218e94c464fb8f39b8e8726fa42c506c74bde30b7417e3f3737a07303173275b05ce560c390fcfdcef1065fc2a707047b96ef833fc2c17a9a15c5d4bc9fb25c978"
+    "vaultSalt": "545674b7ef82082c03245bb06b7dcec5",
+    "iv": "cd4da06552f681b48299b111",
+    "vault": "96f91143f9ff2339a645fc6a283d9a7f059fa0ffa242a150e3a6368d9fec33d6b45cb253b8c1740543e09eefa354cc1b974c29c1cfebb843fbc3f71314c104d4db281f33a37e4536033701931c30f2ea5316c10c7f4c287b6d8071215616b64c87b86132613b3c4b22249988050cfaaa679e21a794d1f83f87767cafe59c3ea5ada8aa1a5fe1"
   }
 ];
 
@@ -566,7 +567,15 @@ function refreshMsUi(){
   $("filesCard").classList.toggle("hidden", !graphMode);
   $("renameRow").classList.toggle("hidden", !graphMode);
   $("quickCard").classList.toggle("hidden", graphMode && on);
-  if(s.requestLink){ $("requestBtn").href = s.requestLink; $("requestBtn").classList.remove("hidden"); $("reqMissing").classList.add("hidden"); }
+  const link = s.requestLink || s.shareLink;
+  if(s.requestLink){
+    $("quickLead").innerHTML = "Files go straight into the WELABS OneDrive <b>Incoming</b> folder. No Microsoft sign-in is needed, and uploaders cannot see or change other files.";
+    $("quickStep3").innerHTML = "Choose your files, type your name, and click <b>Upload</b>.";
+  } else {
+    $("quickLead").innerHTML = "Files go into the shared WELABS folder on OneDrive, into the archive folder shown below.";
+    $("quickStep3").innerHTML = "Open the archive folder shown in <b>Archive folder</b> below (for example <i>07 – Quotations &amp; Pricing</i>), then drag your files onto the page or click <b>Upload &rarr; Files</b>. If OneDrive asks, sign in with the Microsoft account the folder is shared with.";
+  }
+  if(link){ $("requestBtn").href = link; $("requestBtn").classList.remove("hidden"); $("reqMissing").classList.add("hidden"); }
   else { $("requestBtn").classList.add("hidden"); $("reqMissing").classList.remove("hidden"); }
   $("noMsHelp").classList.toggle("hidden", on);
   $("uploadBtn").disabled = !on || !queue.some(q => q.status === "wait");
@@ -699,7 +708,7 @@ $("histExport").onclick = () => {
 let browseStack = [];
 async function browse(){
   const msg = $("browseMsg"); msg.classList.add("hidden");
-  if(!ms.connected()){ $("browseRows").innerHTML = ""; show(msg, "Connect your Microsoft account on the Upload tab to browse here, or use <b>Open WELABS OneDrive folder</b>.", "info"); return; }
+  if(!ms.connected()){ $("browseRows").innerHTML = ""; show(msg, `The WELABS archive is viewed directly in OneDrive. <a class="btn teal small" style="margin-left:8px" href="${esc(settings().shareLink)}" target="_blank" rel="noopener">Open WELABS OneDrive folder &#8599;</a>`, "info"); return; }
   try {
     const t = await shareTarget();
     const cur = browseStack.length ? browseStack[browseStack.length-1] : {id:t.id, name:t.name};
