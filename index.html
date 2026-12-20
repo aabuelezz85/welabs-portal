@@ -119,7 +119,20 @@ ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin:6px 0}
 
     <!-- UPLOAD -->
     <div id="tab-upload">
-      <div class="card">
+      <div class="card" id="quickCard">
+        <h2>Upload documents</h2>
+        <p class="lead">Files go straight into the WELABS OneDrive <b>Incoming</b> folder. No Microsoft account or sign-in is needed, and uploaders cannot see or change other files.</p>
+        <ol class="steps">
+          <li>Fill in <b>Describe the document</b> below and click <b>Copy file name</b>. Rename your file with it before uploading (recommended, keeps the archive tidy).</li>
+          <li>Click <b>Upload to WELABS OneDrive</b>. A OneDrive page opens in a new tab.</li>
+          <li>Choose your files, type your name, and click <b>Upload</b>.</li>
+        </ol>
+        <div class="row-actions">
+          <a class="btn teal" id="requestBtn" target="_blank" rel="noopener">&#8679; Upload to WELABS OneDrive &#8599;</a>
+        </div>
+        <div id="reqMissing" class="msg warn hidden">The upload link has not been set yet. An admin can add it in <b>Settings</b>.</div>
+      </div>
+      <div class="card hidden" id="msCard">
         <div class="status">
           <div>
             <h2>OneDrive connection</h2>
@@ -136,7 +149,7 @@ ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin:6px 0}
       </div>
 
       <div class="card">
-        <h2>1. Describe the document</h2>
+        <h2>Describe the document</h2>
         <p class="lead">These details choose the archive folder and build the standard file name (WELABS filing rules).</p>
         <div class="grid">
           <div>
@@ -171,11 +184,12 @@ ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin:6px 0}
             <input type="date" id="docDate">
           </div>
         </div>
-        <label class="check"><input type="checkbox" id="renameChk" checked> Rename files to the standard WELABS name</label>
-        <div class="hint">Example: <span class="mono" id="namePreview"></span></div>
+        <label class="check" id="renameRow"><input type="checkbox" id="renameChk" checked> Rename files to the standard WELABS name</label>
+        <div class="row-actions" style="margin-top:10px"><span class="mono" id="namePreview"></span><button class="btn ghost small" id="copyName">Copy file name</button><span id="copyMsg" class="hint" style="margin:0"></span></div>
+        <div class="hint">The original file extension (.pdf, .xlsx, …) is kept: only replace the part before the dot.</div>
       </div>
 
-      <div class="card">
+      <div class="card hidden" id="filesCard">
         <h2>2. Add files</h2>
         <div id="drop" tabindex="0">
           <div style="font-size:30px">&#128193;</div>
@@ -221,7 +235,7 @@ ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin:6px 0}
     <!-- HISTORY -->
     <div id="tab-history" class="hidden">
       <div class="card">
-        <h2>Upload history (this browser)</h2>
+        <h2>Activity on this computer</h2>
         <p class="lead">A record of uploads made from this computer. Remember to register each file in the Documents sheet.</p>
         <div style="overflow-x:auto">
           <table><thead><tr><th>Date</th><th>User</th><th>File</th><th>Folder</th><th>Status</th></tr></thead><tbody id="histRows"></tbody></table>
@@ -237,11 +251,13 @@ ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin:6px 0}
         <p class="lead">Saved in this browser only. Defaults are built into the file.</p>
         <label for="setShare">OneDrive share link of the WELABS folder (leave as is unless the link changes)</label>
         <input type="text" id="setShare">
-        <label for="setClient">Microsoft application (client) ID</label>
+        <label for="setRequest">OneDrive "Request files" upload link</label>
+        <input type="text" id="setRequest" placeholder="Paste the OneDrive Request files link">
+        <label for="setClient">Microsoft application (client) ID (optional, advanced: direct upload)</label>
         <input type="text" id="setClient" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
         <div class="hint">Redirect URI to register in Azure: <span class="mono" id="redirectUri"></span></div>
         <div class="row-actions"><button class="btn" id="saveSettings">Save</button><span id="setMsg" class="hint" style="margin:0"></span></div>
-        <h3 style="color:var(--navy);font-size:15px;margin-top:22px">One-time setup for direct upload (about 5 minutes, free)</h3>
+        <h3 style="color:var(--navy);font-size:15px;margin-top:22px">Optional: direct upload with a Microsoft app (advanced)</h3>
         <ol class="steps">
           <li>Put this file on a web address (for example GitHub Pages or any web host). Microsoft sign-in does not work when the file is opened by double-click.</li>
           <li>Open <a href="https://entra.microsoft.com" target="_blank" rel="noopener">entra.microsoft.com</a> &rarr; App registrations &rarr; New registration. Name: <i>WELABS Portal</i>. Supported accounts: <i>Any Entra ID tenant + personal Microsoft accounts</i>.</li>
@@ -299,9 +315,9 @@ const USERS = [
     "sector": "MEQ Trading",
     "salt": "31348cbc1614f50119e8a170c498c522",
     "hash": "0aaf90eb39f304960a7048e4b2e48ca79cf6bfb612b1366dd03b855ed8f335e9",
-    "vaultSalt": "55162d032ac810c548766e47f4a85fe2",
-    "iv": "7f0c9c3f5a6a395505a09307",
-    "vault": "187049a847531ac5449493f81da3848cda0070c732c026952ceafc962deb581f0b6b2076a7d7b1b6cce66976cada54f4dafca84c96b666f653ebf8e052a4c55ee0f1f25fb2b5126198d19a32a5cc6dd3bef58ab48e7d050093f7f28cce4c1468af1fb85e4a990dd867e42e315c"
+    "vaultSalt": "51e42f3db54ad1f2e358dce1f71101f7",
+    "iv": "c05d7f3bcc64dbabc40e7e0c",
+    "vault": "f6f30d15d344758e9b7490c7e8226bdc866dc1e3224aadf9f8fc3655d8efc4dd5c0f8a5bd4bb339266f3eeddf012d0a8007de0ed51338ea248ffbcbe6cc3c3007a9a7310508f78caa992cdf0efc043cbd7606cfc725f60a06abc3e2374c942ab43f569bc1c99984fe99a11814ae325a35a7017c4af9d245640f6b4af0b2fa41706d5a6644725"
   },
   {
     "username": "eslam",
@@ -310,9 +326,9 @@ const USERS = [
     "sector": "Lab Consumables",
     "salt": "0e23914acba2bf4fa29bc592cef378e1",
     "hash": "bb1bbbcf452193266091063ce5813a09d9bc977c3de152111163e8b4f5880077",
-    "vaultSalt": "08a182a869458ebf20468cb8ae9c6de4",
-    "iv": "08d289865439845facbaee8b",
-    "vault": "55b30783180ed6779f8297a5a5f86b370cc99fe2b5eb728c8e5818a4ae888511978b0a864f5c8128c9486550cabfe3e61ae309e2f45c01aa4b77911686355fa381a23ed4b50f51e493c0f455f783a08038991556d29672d832ce30cf32eff5575dc1871c8afa814a0d676ab700"
+    "vaultSalt": "0ce2365c4a3ad2e90ba1ec89db6eb269",
+    "iv": "16df7ded44544b926730f54b",
+    "vault": "81c02bc0f5dd3fabea824fd4014fdd5002a98d44bdd7dd0521695322ff3c9252b7f41afb56d93a7f28b5e635983132e2f2c0d561c6f948e53dfa77ec68ad939a9da85b5c0d8f9b8b5b86071ab85f71bbccd9320a31f8b2143202425e80ffc8549edd10ce126a753e434454b8c07a1b100c2f3fa4832d2f4ac49bffe9546bc857998f1d7b1d7f"
   },
   {
     "username": "mohamed",
@@ -321,9 +337,9 @@ const USERS = [
     "sector": "MEQ Maintenance",
     "salt": "f87e3b361e6db24e0802cb0b84b5c1d3",
     "hash": "1f6303650a468cd23696ed7f355709a4fd94499ecc3e8cb1d0ec7217813f88fc",
-    "vaultSalt": "43c61596bd2c28c23d98bd86110a4610",
-    "iv": "83c9e78414adb08a619b723f",
-    "vault": "69f7de34a8079779cd8ac054bde08018c993c4d14eb9fbaf091490bf3c22892022bcb032fd49eb2e020fa539980225171d80e2a52087156ef9b48122791d1000b3d18fb1101e66c4a3cf43287a1adda187fe9038202853b76d57930d498815ba68119f4fcac004631b4fa74c35"
+    "vaultSalt": "28285b3d95eff316f982720bf272d5b0",
+    "iv": "1288f4ea0e817ef15cc91507",
+    "vault": "64100c499715dae3b1c563f9c50e118ff6aa91f8c03d9e85f6876fe1980f96bceab32aadbdae1649e028cebbda5fdf7f901000e9a1a7bcf9a07e86f50540401d997830eadfd6f4f7e3e8685f2254cd5fd7672886921dbdc6cf7da65efd0a7d471f2b86726cc2463e643bc41768acad96b6122a577c59b6bd8d0562c31d980ee6fb205a6eb48d"
   },
   {
     "username": "mostafa",
@@ -332,9 +348,9 @@ const USERS = [
     "sector": "MEQ Maintenance",
     "salt": "2b9ea993e16471e237f52c152bf895e8",
     "hash": "81023a97c86a68e9739cfa5606cfa2f0b136ca3e29755d0317f8aad595d1aecf",
-    "vaultSalt": "981c72c66fa1ddf459b9614ac8a68ddf",
-    "iv": "07a8c04cf518c6d0d909f025",
-    "vault": "e3106e29ed30c1250186fce0cb97bcab4cf8a862fb126c590df1339608ebf0b471500c986cd41262bd2690c6ad9687b0a0538755f41df0b3ed6e49f857f4bf57480e757d9987f2acc5a035be80376802f2f565001a8e2a29e08edfedfdfb65b00e295874dd5ae6d7635b14c421"
+    "vaultSalt": "455818acef6b6567c32b1e11d4edb66b",
+    "iv": "dccbfeb18480886f987deb2a",
+    "vault": "9ec6492d93f6ae35805e8d4d2ae41a071ddca5c445ab5ac65e6e3813a7f1fe5f680e150e26edbc14084f72ec9a5f666bf57a7b397a05b9bb4b27cea15361fc842d6d43f319218e94c464fb8f39b8e8726fa42c506c74bde30b7417e3f3737a07303173275b05ce560c390fcfdcef1065fc2a707047b96ef833fc2c17a9a15c5d4bc9fb25c978"
   }
 ];
 
@@ -372,7 +388,8 @@ const hex = buf => Array.from(new Uint8Array(buf)).map(x => x.toString(16).padSt
 const unhex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x,16)));
 const b64url = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 function show(el, text, kind){ el.className = "msg " + kind; el.innerHTML = text; el.classList.remove("hidden"); }
-function settings(){ return { shareLink: store.get("shareLink", "") || sess.get("share") || "", clientId: store.get("clientId", "") || CONFIG.clientId }; }
+function vaultData(){ return sess.get("vault") || {}; }
+function settings(){ return { shareLink: store.get("shareLink", "") || vaultData().share || "", requestLink: store.get("requestLink", "") || vaultData().request || "", clientId: store.get("clientId", "") || CONFIG.clientId }; }
 const redirectUri = () => location.origin + location.pathname;
 
 async function pbkdf2(password, saltHex){
@@ -421,7 +438,7 @@ $("loginForm").addEventListener("submit", async e => {
   if(u && safeEqual(h, u.hash)){
     store.set("lock", {n:0, until:0});
     sess.set("session", {user:u.username, exp: Date.now() + CONFIG.sessionHours*3600e3});
-    try { sess.set("share", await openVault(u, pw)); } catch(err){ sess.set("share", ""); }
+    try { const v = await openVault(u, pw); sess.set("vault", v.trim().startsWith("{") ? JSON.parse(v) : {share: v}); } catch(err){ sess.set("vault", {}); }
     $("lp").value = "";
     startApp();
   } else {
@@ -544,6 +561,13 @@ function refreshMsUi(){
   $("msConnectBtn").classList.toggle("hidden", on);
   $("msDisconnectBtn").classList.toggle("hidden", !on);
   $("openFolderBtn").href = settings().shareLink;
+  const s = settings(), graphMode = !!s.clientId;
+  $("msCard").classList.toggle("hidden", !graphMode);
+  $("filesCard").classList.toggle("hidden", !graphMode);
+  $("renameRow").classList.toggle("hidden", !graphMode);
+  $("quickCard").classList.toggle("hidden", graphMode && on);
+  if(s.requestLink){ $("requestBtn").href = s.requestLink; $("requestBtn").classList.remove("hidden"); $("reqMissing").classList.add("hidden"); }
+  else { $("requestBtn").classList.add("hidden"); $("reqMissing").classList.remove("hidden"); }
   $("noMsHelp").classList.toggle("hidden", on);
   $("uploadBtn").disabled = !on || !queue.some(q => q.status === "wait");
 }
@@ -576,7 +600,7 @@ function stdName(original){
   return parts.join("_") + ext.toLowerCase();
 }
 function targetName(q){ return $("renameChk").checked ? stdName(q.file.name) : q.file.name; }
-function updatePreview(){ $("namePreview").textContent = stdName("document.pdf"); renderQueue(); }
+function updatePreview(){ $("namePreview").textContent = stdName("x").replace(/\.x$/, ""); renderQueue(); }
 ["docType","company","docRef","docDate","renameChk","folder","sector"].forEach(id => $(id).addEventListener("input", () => { if(id === "docType") syncFolder(); updatePreview(); }));
 $("docType").addEventListener("change", () => { syncFolder(); updatePreview(); });
 
@@ -635,6 +659,20 @@ $("uploadBtn").onclick = async () => {
   renderQueue();
 };
 
+
+$("copyName").onclick = async () => {
+  const n = stdName("x").replace(/\.x$/, "");
+  try { await navigator.clipboard.writeText(n); $("copyMsg").textContent = "Copied"; }
+  catch(e){ const r = document.createRange(); r.selectNodeContents($("namePreview")); getSelection().removeAllRanges(); getSelection().addRange(r); $("copyMsg").textContent = "Selected: press Ctrl+C"; }
+  setTimeout(() => $("copyMsg").textContent = "", 3000);
+};
+$("requestBtn").addEventListener("click", () => {
+  const u = currentUser(); if(!u) return;
+  const h = store.get("history", []);
+  h.unshift({at:new Date().toISOString(), user:u.username, original:"", name:stdName("x").replace(/\.x$/, ""), folder:"Incoming (" + $("folder").value + ")",
+    sector:$("sector").value, status:"Upload page opened", url:""});
+  store.set("history", h.slice(0, 500));
+});
 /* History */
 function logHistory(u, q){
   const h = store.get("history", []);
@@ -679,10 +717,11 @@ $("browseUp").onclick = () => { browseStack.pop(); browse(); };
 $("browseRefresh").onclick = () => browse();
 
 /* Settings */
-function loadSettingsForm(){ const s = settings(); $("setShare").value = s.shareLink; $("setClient").value = s.clientId; $("redirectUri").textContent = redirectUri(); }
+function loadSettingsForm(){ const s = settings(); $("setShare").value = s.shareLink; $("setRequest").value = s.requestLink; $("setClient").value = s.clientId; $("redirectUri").textContent = redirectUri(); }
 $("saveSettings").onclick = () => {
   if(currentUser()?.role !== "admin") return;
-  store.set("shareLink", $("setShare").value.trim());
+  store.set("shareLink", $("setShare").value.trim() === (vaultData().share || "") ? "" : $("setShare").value.trim());
+  store.set("requestLink", $("setRequest").value.trim() === (vaultData().request || "") ? "" : $("setRequest").value.trim());
   store.set("clientId", $("setClient").value.trim());
   sess.del("target"); refreshMsUi();
   $("setMsg").textContent = "Saved in this browser. To give every user these settings, also put them in CONFIG at the top of the script.";
@@ -695,7 +734,7 @@ $("nuGen").onclick = async () => {
   if(!/^[a-z0-9._-]{3,}$/.test(user)) return alert("Username: at least 3 characters (letters, numbers, . _ -).");
   if(pw.length < 10) return alert("Password must be at least 10 characters.");
   const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
-  const entry = {username:user, name:$("nuName").value.trim() || user, role:$("nuRole").value, sector:$("nuSector").value.trim(), salt, hash: await pbkdf2(pw, salt), ...(await sealVault(pw, settings().shareLink))};
+  const entry = {username:user, name:$("nuName").value.trim() || user, role:$("nuRole").value, sector:$("nuSector").value.trim(), salt, hash: await pbkdf2(pw, salt), ...(await sealVault(pw, JSON.stringify({share: settings().shareLink, request: settings().requestLink})))};
   $("nuOut").value = JSON.stringify(entry) + ",";
   $("nuOut").classList.remove("hidden"); $("nuPass").value = "";
 };
